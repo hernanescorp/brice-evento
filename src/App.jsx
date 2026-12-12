@@ -450,6 +450,62 @@ function ContactPage() {
   );
 }
 
+function AdminPage() {
+  const [authenticated, setAuthenticated] = useState(false);
+  const [password, setPassword] = useState("");
+  const [message, setMessage] = useState("");
+  const [previews, setPreviews] = useState({});
+
+  async function handleLogin(event) {
+    event.preventDefault();
+    setMessage("Comprobando acceso...");
+    const response = await fetch("/api/admin/login", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ password }),
+    });
+    if (!response.ok) {
+      setMessage("No se ha podido validar la contraseña.");
+      return;
+    }
+    setAuthenticated(true);
+    setMessage("");
+  }
+
+  function handleImageChange(event, artworkId) {
+    const file = event.target.files?.[0];
+    if (!file) return;
+    setPreviews((current) => ({ ...current, [artworkId]: URL.createObjectURL(file) }));
+  }
+
+  if (!authenticated) {
+    return (
+      <section className="page-section admin-page">
+        <div className="page-header"><p className="eyebrow">Panel privado</p><h1>Editar portfolio</h1></div>
+        <form className="contact-form admin-login" onSubmit={handleLogin}>
+          <label>Contraseña<input type="password" value={password} onChange={(event) => setPassword(event.target.value)} required /></label>
+          <button className="button button-primary" type="submit">Entrar</button>
+          {message ? <small className="form-status error">{message}</small> : null}
+        </form>
+      </section>
+    );
+  }
+
+  return (
+    <section className="page-section admin-page">
+      <div className="page-header"><p className="eyebrow">Panel privado</p><h1>Editar portfolio</h1><p>Prueba de sustitución de imágenes. Los cambios todavía no se publican.</p></div>
+      <div className="admin-artwork-list">
+        {artworks.map((artwork) => (
+          <article className="admin-artwork" key={artwork.id}>
+            <img src={previews[artwork.id] || artwork.image} alt={artwork.title} />
+            <div><h2>{artwork.title}</h2><p>{artwork.category}</p><label className="button button-secondary">Sustituir imagen<input type="file" accept="image/*" onChange={(event) => handleImageChange(event, artwork.id)} hidden /></label></div>
+          </article>
+        ))}
+      </div>
+    </section>
+  );
+}
+
 function LegalPage({ title }) {
   return (
     <section className="page-section legal-page">
@@ -637,6 +693,7 @@ function App() {
           <Route path="/servicios" element={<CommissionsPage />} />
           <Route path="/encargos" element={<CommissionsPage />} />
           <Route path="/contacto" element={<ContactPage />} />
+          <Route path="/admin" element={<AdminPage />} />
           <Route path="/aviso-legal" element={<LegalPage title="Aviso legal" />} />
           <Route path="/privacidad" element={<PrivacyPage />} />
           <Route path="/cookies" element={<CookiesPage />} />
