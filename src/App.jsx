@@ -9,6 +9,7 @@ import ServicesPage from "./components/ServicesPage";
 import Footer from "./components/Footer";
 import { artworks } from "./data/artworks";
 import portfolioImages from "./data/portfolio-images.json";
+import { encodePortfolioImage } from "./data/portfolio-upload";
 
 const services = [
   {
@@ -592,14 +593,10 @@ function AdminPage() {
     }
 
     setSaving(true);
-    setMessage("Publicando…");
+    setMessage("Preparando imagen…");
     try {
-      const dataUrl = await new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onload = () => resolve(reader.result);
-        reader.onerror = reject;
-        reader.readAsDataURL(file);
-      });
+      const image = await encodePortfolioImage(file);
+      setMessage("Publicando…");
       const response = await fetch("/api/portfolio", {
         method: "POST",
         headers: { "Content-Type": "application/json", "X-Portfolio-Session": sessionToken },
@@ -607,13 +604,15 @@ function AdminPage() {
           id,
           title: fields.get("title"),
           service: fields.get("service"),
-          image: dataUrl.split(",")[1],
+          image,
         }),
       });
       const result = await response.json().catch(() => null);
       if (response.status === 401) setSessionToken("");
       if (!response.ok || !result?.item) {
-        throw new Error(result?.error || `No se pudo publicar la imagen (HTTP ${response.status}).`);
+        const requestId = response.headers.get("x-ms-middleware-request-id");
+        const reference = requestId ? ` Referencia de Azure: ${requestId}.` : "";
+        throw new Error(result?.error || `No se pudo publicar la imagen (HTTP ${response.status}).${reference}`);
       }
       applyUpdate(result.item);
       form.reset();
