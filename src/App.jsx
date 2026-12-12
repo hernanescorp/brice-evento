@@ -459,17 +459,23 @@ function AdminPage() {
   async function handleLogin(event) {
     event.preventDefault();
     setMessage("Comprobando acceso...");
-    const response = await fetch("/api/admin-login", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ password }),
-    });
-    if (!response.ok) {
-      setMessage("No se ha podido validar la contraseña.");
-      return;
+    try {
+      const response = await fetch("/api/portfoliologin", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ password }),
+      });
+      const result = await response.json().catch(() => null);
+      if (response.ok && result?.ok === true) {
+        setPassword("");
+        setAuthenticated(true);
+        setMessage("");
+        return;
+      }
+      setMessage(result?.error || `El servicio de acceso devolvió un error HTTP ${response.status}.`);
+    } catch {
+      setMessage("No se pudo conectar con el servicio de acceso.");
     }
-    setAuthenticated(true);
-    setMessage("");
   }
 
   function handleImageChange(event, artworkId) {

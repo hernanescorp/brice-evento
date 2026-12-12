@@ -18,6 +18,6 @@ module.exports = async function (context, req) {
   const receivedHash = createHash("sha256").update(received).digest();
   const valid = timingSafeEqual(receivedHash, expectedHash);
   context.res = valid
-    ? { status: 200, headers: { "Content-Type": "application/json", "Set-Cookie": "miriart_admin=authorized; Max-Age=3600; Path=/admin; HttpOnly; Secure; SameSite=Strict" }, body: { ok: true } }
+    ? { status: 200, body: { ok: true } }
     : { status: 401, body: { ok: false, error: "Contraseña incorrecta." } };
 };
