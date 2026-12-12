@@ -1,4 +1,4 @@
-function ArtworkCard({ artwork }) {
+function ArtworkCard({ artwork, actions }) {
   return (
     <article id={artwork.slug} className="artwork-card">
       <div className="artwork-image">
@@ -23,6 +23,7 @@ function ArtworkCard({ artwork }) {
           <span>{[artwork.dimensions, artwork.year].filter(Boolean).join(" - ")}</span>
         )}
         {artwork.price && <strong>{artwork.price}</strong>}
+        {actions}
       </div>
     </article>
   );

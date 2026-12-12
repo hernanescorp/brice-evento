@@ -500,14 +500,35 @@ function AdminPage() {
   return (
     <section className="page-section admin-page">
       <div className="page-header"><p className="eyebrow">Panel privado</p><h1>Editar portfolio</h1><p>Prueba de sustitución de imágenes. Los cambios todavía no se publican.</p></div>
-      <div className="admin-artwork-list">
-        {artworks.map((artwork) => (
-          <article className="admin-artwork" key={artwork.id}>
-            <img src={previews[artwork.id] || artwork.image} alt={artwork.title} />
-            <div><h2>{artwork.title}</h2><p>{artwork.category}</p><label className="button button-secondary">Sustituir imagen<input type="file" accept="image/*" onChange={(event) => handleImageChange(event, artwork.id)} hidden /></label></div>
-          </article>
-        ))}
-      </div>
+      {[...services, { id: undefined, title: "Obras sin servicio" }].map((service) => {
+        const serviceArtworks = artworks
+          .filter((artwork) => artwork.service === service.id)
+          .map((artwork) => ({ ...artwork, image: previews[artwork.id] || artwork.image }));
+
+        if (!serviceArtworks.length) return null;
+
+        return (
+          <section className="portfolio-service" key={service.id ?? "unassigned"}>
+            <div className="section-heading">
+              <h2>{service.title}</h2>
+            </div>
+            <ArtworkGrid
+              artworks={serviceArtworks}
+              renderActions={(artwork) => (
+                <label>
+                  Sustituir imagen
+                  <input
+                    type="file"
+                    accept="image/*"
+                    aria-label={`Sustituir imagen de ${artwork.title}`}
+                    onChange={(event) => handleImageChange(event, artwork.id)}
+                  />
+                </label>
+              )}
+            />
+          </section>
+        );
+      })}
     </section>
   );
 }
