@@ -5,6 +5,7 @@ import "./App.css";
 import Header from "./components/Header";
 import Hero from "./components/Hero";
 import ArtworkGrid from "./components/ArtworkGrid";
+import ServicesPage from "./components/ServicesPage";
 import Footer from "./components/Footer";
 import { artworks } from "./data/artworks";
 import portfolioImages from "./data/portfolio-images.json";
@@ -159,7 +160,8 @@ function ScrollToHash() {
     }
 
     window.requestAnimationFrame(() => {
-      document.querySelector(hash)?.scrollIntoView({ behavior: "smooth" });
+      const reducedMotion = pathname === "/servicios" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      document.querySelector(hash)?.scrollIntoView({ behavior: reducedMotion ? "instant" : "smooth" });
     });
   }, [hash, pathname]);
 
@@ -867,7 +869,7 @@ function App() {
           <Route path="/" element={<HomePage />} />
           <Route path="/obras" element={<WorksPage />} />
           <Route path="/sobre-mi" element={<AboutPage />} />
-          <Route path="/servicios" element={<CommissionsPage />} />
+          <Route path="/servicios" element={<ServicesPage services={services} />} />
           <Route path="/encargos" element={<CommissionsPage />} />
           <Route path="/contacto" element={<ContactPage />} />
           <Route path="/admin" element={<AdminPage />} />
