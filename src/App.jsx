@@ -497,7 +497,7 @@ function ContactPage() {
   );
 }
 
-function ReplaceArtworkImage({ artwork, disabled, publish }) {
+function ReplaceArtworkImage({ artwork, disabled, publish, message }) {
   const [preview, setPreview] = useState("");
 
   useEffect(() => {
@@ -521,15 +521,17 @@ function ReplaceArtworkImage({ artwork, disabled, publish }) {
       />
       {preview && <img src={preview} alt="Vista previa de la sustitución" />}
       <button className="button button-secondary" disabled={disabled}>Sustituir imagen</button>
+      {message && <small role="status">{message}</small>}
     </form>
   );
 }
 
 function AdminPage() {
-  const [authenticated, setAuthenticated] = useState(false);
+  const [sessionToken, setSessionToken] = useState("");
   const [password, setPassword] = useState("");
   const [message, setMessage] = useState("");
   const [saving, setSaving] = useState(false);
+  const [activeArtwork, setActiveArtwork] = useState();
   const { catalog, loading, loadError, applyUpdate } = usePortfolio();
 
   async function handleLogin(event) {
@@ -542,9 +544,9 @@ function AdminPage() {
         body: JSON.stringify({ password }),
       });
       const result = await response.json().catch(() => null);
-      if (response.ok && result?.ok === true) {
+      if (response.ok && result?.token) {
         setPassword("");
-        setAuthenticated(true);
+        setSessionToken(result.token);
         setMessage("");
         return;
       }
@@ -559,6 +561,7 @@ function AdminPage() {
     const form = event.currentTarget;
     const fields = new FormData(form);
     const file = fields.get("image");
+    setActiveArtwork(id);
     if (!file?.size || file.size > 4 * 1024 * 1024) {
       setMessage("Selecciona una imagen de hasta 4 MB.");
       return;
@@ -575,7 +578,7 @@ function AdminPage() {
       });
       const response = await fetch("/api/portfolio", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json", "X-Portfolio-Session": sessionToken },
         body: JSON.stringify({
           id,
           title: fields.get("title"),
@@ -583,9 +586,11 @@ function AdminPage() {
           image: dataUrl.split(",")[1],
         }),
       });
-      const result = await response.json();
-      if (response.status === 401) setAuthenticated(false);
-      if (!response.ok || !result.item) throw new Error(result.error || "No se pudo publicar la imagen.");
+      const result = await response.json().catch(() => null);
+      if (response.status === 401) setSessionToken("");
+      if (!response.ok || !result?.item) {
+        throw new Error(result?.error || `No se pudo publicar la imagen (HTTP ${response.status}).`);
+      }
       applyUpdate(result.item);
       form.reset();
       setMessage("Imagen publicada en el portfolio.");
@@ -596,7 +601,7 @@ function AdminPage() {
     }
   }
 
-  if (!authenticated) {
+  if (!sessionToken) {
     return (
       <section className="page-section admin-page">
         <div className="page-header"><p className="eyebrow">Panel privado</p><h1>Editar portfolio</h1></div>
@@ -612,7 +617,7 @@ function AdminPage() {
   return (
     <section className="page-section admin-page">
       <div className="page-header"><p className="eyebrow">Panel privado</p><h1>Editar portfolio</h1></div>
-      <p role="status">{message || (loading ? "Cargando obras…" : loadError ? "No se pudieron cargar las obras publicadas. Recarga la página para volver a intentar." : "")}</p>
+      <p role="status">{(activeArtwork === undefined && message) || (loading ? "Cargando obras…" : loadError ? "No se pudieron cargar las obras publicadas. Recarga la página para volver a intentar." : "")}</p>
       <form className="contact-form" onSubmit={(event) => publish(event)}>
         <h2>Añadir obra</h2>
         <label>Título<input name="title" maxLength={120} required /></label>
@@ -645,6 +650,7 @@ function AdminPage() {
                   artwork={artwork}
                   disabled={saving || loading || loadError}
                   publish={publish}
+                  message={activeArtwork === String(artwork.id) ? message : ""}
                 />
               )}
             />

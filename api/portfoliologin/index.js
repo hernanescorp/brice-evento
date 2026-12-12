@@ -1,5 +1,5 @@
 const { createHash, timingSafeEqual } = require("node:crypto");
-const { sessionCookie } = require("../portfolio-session");
+const { createSession } = require("../portfolio-session");
 
 module.exports = async function (context, req) {
   const expected = process.env.ADMIN_PASSWORD;
@@ -23,8 +23,8 @@ module.exports = async function (context, req) {
     return;
   }
 
-  const cookie = sessionCookie();
-  context.res = cookie
-    ? { status: 200, headers: { "Set-Cookie": cookie, "Cache-Control": "no-store" }, body: { ok: true } }
+  const token = createSession();
+  context.res = token
+    ? { status: 200, headers: { "Cache-Control": "no-store" }, body: { ok: true, token } }
     : { status: 503, body: { ok: false, error: "Almacenamiento del portfolio sin configurar." } };
 };

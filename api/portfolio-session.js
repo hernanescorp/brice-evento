@@ -11,20 +11,20 @@ function sign(expiry) {
     .digest("hex");
 }
 
-function sessionCookie() {
+function createSession() {
   const expiry = Math.floor(Date.now() / 1000) + sessionLifetime;
   const signature = sign(expiry);
-  return signature && `portfolio_session=${expiry}.${signature}; Max-Age=${sessionLifetime}; Path=/api/portfolio; HttpOnly; Secure; SameSite=Strict`;
+  return signature && `${expiry}.${signature}`;
 }
 
 function hasSession(req) {
-  const cookie = (req.headers.cookie || "").match(/(?:^|;\s*)portfolio_session=(\d{10})\.([a-f0-9]{64})(?:;|$)/);
-  if (!cookie) return false;
+  const token = (req.headers["x-portfolio-session"] || "").match(/^(\d{10})\.([a-f0-9]{64})$/);
+  if (!token) return false;
 
-  const expiry = Number(cookie[1]);
+  const expiry = Number(token[1]);
   const signature = sign(expiry);
   return Boolean(expiry > Date.now() / 1000 && signature &&
-    timingSafeEqual(Buffer.from(signature, "hex"), Buffer.from(cookie[2], "hex")));
+    timingSafeEqual(Buffer.from(signature, "hex"), Buffer.from(token[2], "hex")));
 }
 
-module.exports = { sessionCookie, hasSession };
+module.exports = { createSession, hasSession };
