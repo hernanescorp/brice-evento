@@ -500,7 +500,7 @@ function AdminPage() {
   return (
     <section className="page-section admin-page">
       <div className="page-header"><p className="eyebrow">Panel privado</p><h1>Editar portfolio</h1><p>Prueba de sustitución de imágenes. Los cambios todavía no se publican.</p></div>
-      {[...services, { id: undefined, title: "Obras sin servicio" }].map((service) => {
+      {services.map((service) => {
         const serviceArtworks = artworks
           .filter((artwork) => artwork.service === service.id)
           .map((artwork) => ({ ...artwork, image: previews[artwork.id] || artwork.image }));
@@ -508,7 +508,7 @@ function AdminPage() {
         if (!serviceArtworks.length) return null;
 
         return (
-          <section className="portfolio-service" key={service.id ?? "unassigned"}>
+          <section className="portfolio-service" key={service.id}>
             <div className="section-heading">
               <h2>{service.title}</h2>
             </div>
