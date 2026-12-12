@@ -1,0 +1,402 @@
+{
+  "5": {
+    "image": "/images/portfolio-responsive/5-567.webp",
+    "images": [
+      {
+        "url": "/images/portfolio-responsive/5-283.webp",
+        "width": 283,
+        "height": 400
+      },
+      {
+        "url": "/images/portfolio-responsive/5-567.webp",
+        "width": 567,
+        "height": 800
+      },
+      {
+        "url": "/images/portfolio-responsive/5-1134.webp",
+        "width": 1134,
+        "height": 1600
+      }
+    ]
+  },
+  "6": {
+    "image": "/images/portfolio-responsive/6-582.webp",
+    "images": [
+      {
+        "url": "/images/portfolio-responsive/6-291.webp",
+        "width": 291,
+        "height": 400
+      },
+      {
+        "url": "/images/portfolio-responsive/6-582.webp",
+        "width": 582,
+        "height": 800
+      },
+      {
+        "url": "/images/portfolio-responsive/6-1163.webp",
+        "width": 1163,
+        "height": 1600
+      }
+    ]
+  },
+  "8": {
+    "image": "/images/portfolio-responsive/8-562.webp",
+    "images": [
+      {
+        "url": "/images/portfolio-responsive/8-281.webp",
+        "width": 281,
+        "height": 400
+      },
+      {
+        "url": "/images/portfolio-responsive/8-562.webp",
+        "width": 562,
+        "height": 800
+      },
+      {
+        "url": "/images/portfolio-responsive/8-1123.webp",
+        "width": 1123,
+        "height": 1600
+      }
+    ]
+  },
+  "9": {
+    "image": "/images/portfolio-responsive/9-564.webp",
+    "images": [
+      {
+        "url": "/images/portfolio-responsive/9-282.webp",
+        "width": 282,
+        "height": 400
+      },
+      {
+        "url": "/images/portfolio-responsive/9-564.webp",
+        "width": 564,
+        "height": 800
+      },
+      {
+        "url": "/images/portfolio-responsive/9-1127.webp",
+        "width": 1127,
+        "height": 1600
+      }
+    ]
+  },
+  "11": {
+    "image": "/images/portfolio-responsive/11-667.webp",
+    "images": [
+      {
+        "url": "/images/portfolio-responsive/11-334.webp",
+        "width": 334,
+        "height": 400
+      },
+      {
+        "url": "/images/portfolio-responsive/11-667.webp",
+        "width": 667,
+        "height": 800
+      },
+      {
+        "url": "/images/portfolio-responsive/11-1334.webp",
+        "width": 1334,
+        "height": 1600
+      }
+    ]
+  },
+  "12": {
+    "image": "/images/portfolio-responsive/12-605.webp",
+    "images": [
+      {
+        "url": "/images/portfolio-responsive/12-303.webp",
+        "width": 303,
+        "height": 400
+      },
+      {
+        "url": "/images/portfolio-responsive/12-605.webp",
+        "width": 605,
+        "height": 800
+      },
+      {
+        "url": "/images/portfolio-responsive/12-1210.webp",
+        "width": 1210,
+        "height": 1600
+      }
+    ]
+  },
+  "13": {
+    "image": "/images/portfolio-responsive/13-652.webp",
+    "images": [
+      {
+        "url": "/images/portfolio-responsive/13-326.webp",
+        "width": 326,
+        "height": 400
+      },
+      {
+        "url": "/images/portfolio-responsive/13-652.webp",
+        "width": 652,
+        "height": 800
+      },
+      {
+        "url": "/images/portfolio-responsive/13-1303.webp",
+        "width": 1303,
+        "height": 1600
+      }
+    ]
+  },
+  "14": {
+    "image": "/images/portfolio-responsive/14-670.webp",
+    "images": [
+      {
+        "url": "/images/portfolio-responsive/14-335.webp",
+        "width": 335,
+        "height": 400
+      },
+      {
+        "url": "/images/portfolio-responsive/14-670.webp",
+        "width": 670,
+        "height": 800
+      },
+      {
+        "url": "/images/portfolio-responsive/14-1339.webp",
+        "width": 1339,
+        "height": 1600
+      }
+    ]
+  },
+  "15": {
+    "image": "/images/portfolio-responsive/15-782.webp",
+    "images": [
+      {
+        "url": "/images/portfolio-responsive/15-391.webp",
+        "width": 391,
+        "height": 400
+      },
+      {
+        "url": "/images/portfolio-responsive/15-782.webp",
+        "width": 782,
+        "height": 800
+      },
+      {
+        "url": "/images/portfolio-responsive/15-1565.webp",
+        "width": 1565,
+        "height": 1600
+      }
+    ]
+  },
+  "16": {
+    "image": "/images/portfolio-responsive/16-600.webp",
+    "images": [
+      {
+        "url": "/images/portfolio-responsive/16-300.webp",
+        "width": 300,
+        "height": 400
+      },
+      {
+        "url": "/images/portfolio-responsive/16-600.webp",
+        "width": 600,
+        "height": 800
+      },
+      {
+        "url": "/images/portfolio-responsive/16-1200.webp",
+        "width": 1200,
+        "height": 1600
+      }
+    ]
+  },
+  "17": {
+    "image": "/images/portfolio-responsive/17-600.webp",
+    "images": [
+      {
+        "url": "/images/portfolio-responsive/17-300.webp",
+        "width": 300,
+        "height": 400
+      },
+      {
+        "url": "/images/portfolio-responsive/17-600.webp",
+        "width": 600,
+        "height": 800
+      },
+      {
+        "url": "/images/portfolio-responsive/17-1200.webp",
+        "width": 1200,
+        "height": 1600
+      }
+    ]
+  },
+  "18": {
+    "image": "/images/portfolio-responsive/18-589.webp",
+    "images": [
+      {
+        "url": "/images/portfolio-responsive/18-295.webp",
+        "width": 295,
+        "height": 400
+      },
+      {
+        "url": "/images/portfolio-responsive/18-589.webp",
+        "width": 589,
+        "height": 800
+      },
+      {
+        "url": "/images/portfolio-responsive/18-1152.webp",
+        "width": 1152,
+        "height": 1564
+      }
+    ]
+  },
+  "19": {
+    "image": "/images/portfolio-responsive/19-602.webp",
+    "images": [
+      {
+        "url": "/images/portfolio-responsive/19-301.webp",
+        "width": 301,
+        "height": 400
+      },
+      {
+        "url": "/images/portfolio-responsive/19-602.webp",
+        "width": 602,
+        "height": 800
+      },
+      {
+        "url": "/images/portfolio-responsive/19-1204.webp",
+        "width": 1204,
+        "height": 1600
+      }
+    ]
+  },
+  "20": {
+    "image": "/images/portfolio-responsive/20-598.webp",
+    "images": [
+      {
+        "url": "/images/portfolio-responsive/20-299.webp",
+        "width": 299,
+        "height": 400
+      },
+      {
+        "url": "/images/portfolio-responsive/20-598.webp",
+        "width": 598,
+        "height": 800
+      },
+      {
+        "url": "/images/portfolio-responsive/20-1197.webp",
+        "width": 1197,
+        "height": 1600
+      }
+    ]
+  },
+  "21": {
+    "image": "/images/portfolio-responsive/21-800.webp",
+    "images": [
+      {
+        "url": "/images/portfolio-responsive/21-400.webp",
+        "width": 400,
+        "height": 308
+      },
+      {
+        "url": "/images/portfolio-responsive/21-800.webp",
+        "width": 800,
+        "height": 615
+      },
+      {
+        "url": "/images/portfolio-responsive/21-1600.webp",
+        "width": 1600,
+        "height": 1229
+      }
+    ]
+  },
+  "22": {
+    "image": "/images/portfolio-responsive/22-800.webp",
+    "images": [
+      {
+        "url": "/images/portfolio-responsive/22-400.webp",
+        "width": 400,
+        "height": 305
+      },
+      {
+        "url": "/images/portfolio-responsive/22-800.webp",
+        "width": 800,
+        "height": 609
+      },
+      {
+        "url": "/images/portfolio-responsive/22-1600.webp",
+        "width": 1600,
+        "height": 1217
+      }
+    ]
+  },
+  "23": {
+    "image": "/images/portfolio-responsive/23-537.webp",
+    "images": [
+      {
+        "url": "/images/portfolio-responsive/23-269.webp",
+        "width": 269,
+        "height": 400
+      },
+      {
+        "url": "/images/portfolio-responsive/23-537.webp",
+        "width": 537,
+        "height": 800
+      },
+      {
+        "url": "/images/portfolio-responsive/23-1075.webp",
+        "width": 1075,
+        "height": 1600
+      }
+    ]
+  },
+  "24": {
+    "image": "/images/portfolio-responsive/24-800.webp",
+    "images": [
+      {
+        "url": "/images/portfolio-responsive/24-400.webp",
+        "width": 400,
+        "height": 275
+      },
+      {
+        "url": "/images/portfolio-responsive/24-800.webp",
+        "width": 800,
+        "height": 549
+      },
+      {
+        "url": "/images/portfolio-responsive/24-1600.webp",
+        "width": 1600,
+        "height": 1099
+      }
+    ]
+  },
+  "25": {
+    "image": "/images/portfolio-responsive/25-566.webp",
+    "images": [
+      {
+        "url": "/images/portfolio-responsive/25-283.webp",
+        "width": 283,
+        "height": 400
+      },
+      {
+        "url": "/images/portfolio-responsive/25-566.webp",
+        "width": 566,
+        "height": 800
+      },
+      {
+        "url": "/images/portfolio-responsive/25-1133.webp",
+        "width": 1133,
+        "height": 1600
+      }
+    ]
+  },
+  "26": {
+    "image": "/images/portfolio-responsive/26-554.webp",
+    "images": [
+      {
+        "url": "/images/portfolio-responsive/26-277.webp",
+        "width": 277,
+        "height": 400
+      },
+      {
+        "url": "/images/portfolio-responsive/26-554.webp",
+        "width": 554,
+        "height": 800
+      },
+      {
+        "url": "/images/portfolio-responsive/26-1108.webp",
+        "width": 1108,
+        "height": 1600
+      }
+    ]
+  }
+}

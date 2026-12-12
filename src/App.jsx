@@ -7,6 +7,7 @@ import Hero from "./components/Hero";
 import ArtworkGrid from "./components/ArtworkGrid";
 import Footer from "./components/Footer";
 import { artworks } from "./data/artworks";
+import portfolioImages from "./data/portfolio-images.json";
 
 const services = [
   {
@@ -230,35 +231,54 @@ function HomePage() {
   );
 }
 
+let portfolioRequest;
+
+function fetchPortfolio() {
+  if (!portfolioRequest) {
+    portfolioRequest = fetch("/api/portfolio")
+      .then(async (response) => {
+        if (!response.ok) throw new Error("No se pudo cargar el portfolio.");
+        const { items } = await response.json();
+        if (!Array.isArray(items)) throw new Error("Catálogo no válido.");
+        return items;
+      })
+      .finally(() => { portfolioRequest = undefined; });
+  }
+  return portfolioRequest;
+}
+
 function usePortfolio() {
   const [updates, setUpdates] = useState([]);
   const [loadError, setLoadError] = useState(false);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    const controller = new AbortController();
+    let active = true;
     async function load() {
       try {
-        const response = await fetch("/api/portfolio", { signal: controller.signal });
-        if (!response.ok) throw new Error();
-        const { items } = await response.json();
-        if (!Array.isArray(items)) throw new Error();
-        if (!controller.signal.aborted) setUpdates(items);
+        const items = await fetchPortfolio();
+        if (active) setUpdates(items);
       } catch {
-        if (!controller.signal.aborted) setLoadError(true);
+        if (active) setLoadError(true);
       } finally {
-        if (!controller.signal.aborted) setLoading(false);
+        if (active) setLoading(false);
       }
     }
     load();
-    return () => controller.abort();
+    return () => { active = false; };
   }, []);
 
   const byId = new Map(updates.map((item) => [item.id, item]));
-  const catalog = artworks.map((item) => ({
-    ...item,
-    image: byId.get(String(item.id))?.image ?? item.image,
-  }));
+  const catalog = artworks.map((item) => {
+    const optimized = portfolioImages[item.id];
+    const update = byId.get(String(item.id));
+    return {
+      ...item,
+      image: update?.image ?? optimized?.image ?? item.image,
+      images: update ? update.images : optimized?.images,
+      fallbackImage: update ? optimized?.image ?? item.image : item.image,
+    };
+  });
   for (const item of updates) {
     if (!item.service) continue;
     catalog.push({
@@ -278,6 +298,8 @@ function usePortfolio() {
 
 function WorksPage() {
   const { catalog } = usePortfolio();
+  const { hash } = useLocation();
+  const priorityService = services.find((service) => `#${service.id}` === hash)?.id ?? services[0].id;
   return (
     <section className="page-section">
       <div className="page-header">
@@ -309,7 +331,7 @@ function WorksPage() {
               </div>
             </div>
             {serviceArtworks.length > 0 ? (
-              <ArtworkGrid artworks={serviceArtworks} />
+              <ArtworkGrid artworks={serviceArtworks} prioritizeFirst={service.id === priorityService} />
             ) : (
               <Link className="text-link" to="/contacto#formulario">
                 Consultar sobre {service.title.toLowerCase()}
@@ -512,7 +534,7 @@ function ReplaceArtworkImage({ artwork, disabled, publish, message }) {
         type="file"
         name="image"
         accept="image/jpeg,image/png,image/webp"
-        aria-label={`Sustituir imagen de ${artwork.title}`}
+        aria-label={`Elegir nueva imagen para ${artwork.title}`}
         onChange={(event) => {
           const file = event.target.files?.[0];
           setPreview(file ? URL.createObjectURL(file) : "");

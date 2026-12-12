@@ -4,6 +4,7 @@
   "dependencies": {
     "@azure/communication-email": "^1.0.0",
     "@azure/data-tables": "^13.3.0",
-    "@azure/storage-blob": "^12.34.0"
+    "@azure/storage-blob": "^12.34.0",
+    "sharp": "^0.35.6"
   }
 }
