@@ -230,7 +230,54 @@ function HomePage() {
   );
 }
 
+function usePortfolio() {
+  const [updates, setUpdates] = useState([]);
+  const [loadError, setLoadError] = useState(false);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    async function load() {
+      try {
+        const response = await fetch("/api/portfolio", { signal: controller.signal });
+        if (!response.ok) throw new Error();
+        const { items } = await response.json();
+        if (!Array.isArray(items)) throw new Error();
+        if (!controller.signal.aborted) setUpdates(items);
+      } catch {
+        if (!controller.signal.aborted) setLoadError(true);
+      } finally {
+        if (!controller.signal.aborted) setLoading(false);
+      }
+    }
+    load();
+    return () => controller.abort();
+  }, []);
+
+  const byId = new Map(updates.map((item) => [item.id, item]));
+  const catalog = artworks.map((item) => ({
+    ...item,
+    image: byId.get(String(item.id))?.image ?? item.image,
+  }));
+  for (const item of updates) {
+    if (!item.service) continue;
+    catalog.push({
+      ...item,
+      slug: `obra-${item.id}`,
+      category: services.find((service) => service.id === item.service)?.title,
+      status: "",
+    });
+  }
+
+  function applyUpdate(item) {
+    setUpdates((current) => [...current.filter((entry) => entry.id !== item.id), item]);
+  }
+
+  return { catalog, loading, loadError, applyUpdate };
+}
+
 function WorksPage() {
+  const { catalog } = usePortfolio();
   return (
     <section className="page-section">
       <div className="page-header">
@@ -251,7 +298,7 @@ function WorksPage() {
       </nav>
 
       {services.map((service) => {
-        const serviceArtworks = artworks.filter((artwork) => artwork.service === service.id);
+        const serviceArtworks = catalog.filter((artwork) => artwork.service === service.id);
 
         return (
           <section className="portfolio-service" id={service.id} key={service.id} aria-labelledby={`${service.id}-title`}>
@@ -450,11 +497,40 @@ function ContactPage() {
   );
 }
 
+function ReplaceArtworkImage({ artwork, disabled, publish }) {
+  const [preview, setPreview] = useState("");
+
+  useEffect(() => {
+    return () => {
+      if (preview) URL.revokeObjectURL(preview);
+    };
+  }, [preview]);
+
+  return (
+    <form className="artwork-replacement" onSubmit={(event) => publish(event, String(artwork.id))}>
+      <input
+        type="file"
+        name="image"
+        accept="image/jpeg,image/png,image/webp"
+        aria-label={`Sustituir imagen de ${artwork.title}`}
+        onChange={(event) => {
+          const file = event.target.files?.[0];
+          setPreview(file ? URL.createObjectURL(file) : "");
+        }}
+        required
+      />
+      {preview && <img src={preview} alt="Vista previa de la sustitución" />}
+      <button className="button button-secondary" disabled={disabled}>Sustituir imagen</button>
+    </form>
+  );
+}
+
 function AdminPage() {
   const [authenticated, setAuthenticated] = useState(false);
   const [password, setPassword] = useState("");
   const [message, setMessage] = useState("");
-  const [previews, setPreviews] = useState({});
+  const [saving, setSaving] = useState(false);
+  const { catalog, loading, loadError, applyUpdate } = usePortfolio();
 
   async function handleLogin(event) {
     event.preventDefault();
@@ -478,10 +554,46 @@ function AdminPage() {
     }
   }
 
-  function handleImageChange(event, artworkId) {
-    const file = event.target.files?.[0];
-    if (!file) return;
-    setPreviews((current) => ({ ...current, [artworkId]: URL.createObjectURL(file) }));
+  async function publish(event, id) {
+    event.preventDefault();
+    const form = event.currentTarget;
+    const fields = new FormData(form);
+    const file = fields.get("image");
+    if (!file?.size || file.size > 4 * 1024 * 1024) {
+      setMessage("Selecciona una imagen de hasta 4 MB.");
+      return;
+    }
+
+    setSaving(true);
+    setMessage("Publicando…");
+    try {
+      const dataUrl = await new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+      const response = await fetch("/api/portfolio", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          id,
+          title: fields.get("title"),
+          service: fields.get("service"),
+          image: dataUrl.split(",")[1],
+        }),
+      });
+      const result = await response.json();
+      if (response.status === 401) setAuthenticated(false);
+      if (!response.ok || !result.item) throw new Error(result.error || "No se pudo publicar la imagen.");
+      applyUpdate(result.item);
+      form.reset();
+      setMessage("Imagen publicada en el portfolio.");
+    } catch (error) {
+      setMessage(error instanceof SyntaxError ? "No se pudo publicar la imagen." : error.message || "No se pudo publicar la imagen.");
+    } finally {
+      setSaving(false);
+    }
   }
 
   if (!authenticated) {
@@ -499,11 +611,24 @@ function AdminPage() {
 
   return (
     <section className="page-section admin-page">
-      <div className="page-header"><p className="eyebrow">Panel privado</p><h1>Editar portfolio</h1><p>Prueba de sustitución de imágenes. Los cambios todavía no se publican.</p></div>
+      <div className="page-header"><p className="eyebrow">Panel privado</p><h1>Editar portfolio</h1></div>
+      <p role="status">{message || (loading ? "Cargando obras…" : loadError ? "No se pudieron cargar las obras publicadas. Recarga la página para volver a intentar." : "")}</p>
+      <form className="contact-form" onSubmit={(event) => publish(event)}>
+        <h2>Añadir obra</h2>
+        <label>Título<input name="title" maxLength={120} required /></label>
+        <label>Servicio
+          <select name="service" required defaultValue="">
+            <option value="" disabled>Selecciona un servicio</option>
+            {services.map((service) => <option key={service.id} value={service.id}>{service.title}</option>)}
+          </select>
+        </label>
+        <label>Imagen (JPG, PNG o WebP, hasta 4 MB)
+          <input type="file" name="image" accept="image/jpeg,image/png,image/webp" required />
+        </label>
+        <button className="button button-primary" disabled={saving || loading || loadError}>Publicar obra</button>
+      </form>
       {services.map((service) => {
-        const serviceArtworks = artworks
-          .filter((artwork) => artwork.service === service.id)
-          .map((artwork) => ({ ...artwork, image: previews[artwork.id] || artwork.image }));
+        const serviceArtworks = catalog.filter((artwork) => artwork.service === service.id);
 
         if (!serviceArtworks.length) return null;
 
@@ -515,15 +640,12 @@ function AdminPage() {
             <ArtworkGrid
               artworks={serviceArtworks}
               renderActions={(artwork) => (
-                <label>
-                  Sustituir imagen
-                  <input
-                    type="file"
-                    accept="image/*"
-                    aria-label={`Sustituir imagen de ${artwork.title}`}
-                    onChange={(event) => handleImageChange(event, artwork.id)}
-                  />
-                </label>
+                <ReplaceArtworkImage
+                  key={artwork.image}
+                  artwork={artwork}
+                  disabled={saving || loading || loadError}
+                  publish={publish}
+                />
               )}
             />
           </section>

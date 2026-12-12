@@ -10,9 +10,11 @@ function ArtworkCard({ artwork, actions }) {
           </div>
         )}
 
-        <span className={`artwork-status ${artwork.status === "Reservado" ? "is-sold" : ""}`}>
-          {artwork.status}
-        </span>
+        {artwork.status && (
+          <span className={`artwork-status ${artwork.status === "Reservado" ? "is-sold" : ""}`}>
+            {artwork.status}
+          </span>
+        )}
       </div>
 
       <div className="artwork-information">

@@ -472,6 +472,21 @@
   margin: 0;
 }
 
+.artwork-replacement {
+  display: grid;
+  min-width: 0;
+  gap: 8px;
+}
+
+.artwork-replacement input {
+  width: 100%;
+}
+
+.artwork-replacement img {
+  max-height: 120px;
+  object-fit: contain;
+}
+
 .artwork-information p {
   color: var(--muted);
   font-size: 0.7rem;
