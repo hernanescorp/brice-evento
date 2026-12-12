@@ -562,8 +562,8 @@ function AdminPage() {
     const fields = new FormData(form);
     const file = fields.get("image");
     setActiveArtwork(id);
-    if (!file?.size || file.size > 4 * 1024 * 1024) {
-      setMessage("Selecciona una imagen de hasta 4 MB.");
+    if (!file?.size || file.size > 20 * 1024 * 1024) {
+      setMessage("Selecciona una imagen de hasta 20 MB.");
       return;
     }
 
@@ -627,7 +627,7 @@ function AdminPage() {
             {services.map((service) => <option key={service.id} value={service.id}>{service.title}</option>)}
           </select>
         </label>
-        <label>Imagen (JPG, PNG o WebP, hasta 4 MB)
+        <label>Imagen (JPG, PNG o WebP, hasta 20 MB)
           <input type="file" name="image" accept="image/jpeg,image/png,image/webp" required />
         </label>
         <button className="button button-primary" disabled={saving || loading || loadError}>Publicar obra</button>

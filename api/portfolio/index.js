@@ -3,7 +3,7 @@ const { BlobServiceClient } = require("@azure/storage-blob");
 const { hasSession } = require("../portfolio-session");
 
 const services = new Set(["live-art", "obra-novios", "marcasitios", "encargos-personalizados"]);
-const maxBytes = 4 * 1024 * 1024;
+const maxBytes = 20 * 1024 * 1024;
 const validId = /^(?:[1-9]\d{0,8}|[a-f0-9-]{36})$/;
 const headers = { "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff" };
 
@@ -56,12 +56,12 @@ async function write(container, req) {
     return json(400, { error: "Indica una obra válida o el título y el servicio de la nueva obra." });
   }
   if (typeof image !== "string" || image.length > Math.ceil(maxBytes / 3) * 4) {
-    return json(400, { error: "Selecciona una imagen de hasta 4 MB." });
+    return json(400, { error: "Selecciona una imagen de hasta 20 MB." });
   }
   const bytes = Buffer.from(image, "base64");
   const contentType = imageType(bytes);
   if (!contentType || bytes.length > maxBytes) {
-    return json(400, { error: "Usa una imagen JPG, PNG o WebP de hasta 4 MB." });
+    return json(400, { error: "Usa una imagen JPG, PNG o WebP de hasta 20 MB." });
   }
 
   await container.createIfNotExists();
