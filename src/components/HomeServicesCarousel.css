@@ -1,0 +1,228 @@
+.home-services {
+  --carousel-gap: clamp(14px, 2vw, 26px);
+  width: min(100% - 2 * clamp(16px, 4vw, 64px), 1420px);
+  margin-inline: auto;
+  padding-block: clamp(48px, 7vw, 104px);
+}
+
+.home-services__header,
+.home-services__navigation,
+.home-services__buttons {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.home-services__header {
+  justify-content: space-between;
+  margin-bottom: clamp(22px, 3vw, 40px);
+}
+
+.home-services__header h2 {
+  margin: 0;
+  font: 500 clamp(2.2rem, 5vw, 4.7rem) / 1 var(--serif);
+  letter-spacing: -.045em;
+}
+
+.home-services__navigation {
+  gap: clamp(10px, 2.5vw, 30px);
+}
+
+.home-services__buttons {
+  gap: 6px;
+}
+
+.home-services__buttons button {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #eaf5f5;
+  color: var(--text);
+  cursor: pointer;
+  transition: background-color 200ms ease, color 200ms ease;
+}
+
+.home-services__buttons button[aria-disabled="true"] {
+  opacity: .43;
+  cursor: default;
+}
+
+.home-services__buttons button[aria-disabled="false"]:hover {
+  background: var(--miri-turquoise-light);
+}
+
+.home-services__track {
+  position: relative;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - 3 * var(--carousel-gap)) / 3.92);
+  grid-template-rows: repeat(4, auto);
+  column-gap: var(--carousel-gap);
+  row-gap: 12px;
+  overflow-x: auto;
+  margin: 0;
+  padding: 0 0 4px;
+  list-style: none;
+  scroll-behavior: smooth;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.home-services__track::-webkit-scrollbar {
+  display: none;
+}
+
+.home-services__track:focus-visible {
+  outline: 2px solid var(--miri-blue);
+  outline-offset: 4px;
+}
+
+.home-services__card {
+  display: grid;
+  grid-template-rows: subgrid;
+  grid-row: span 4;
+  min-width: 0;
+  scroll-snap-align: start;
+}
+
+.home-services__photo {
+  overflow: hidden;
+  aspect-ratio: 5 / 4;
+  background: var(--surface);
+}
+
+.home-services__photo img {
+  height: 100%;
+  object-fit: cover;
+  object-position: center 45%;
+  transition: transform 650ms cubic-bezier(.2, .7, .2, 1);
+}
+
+.home-services__card:first-child img {
+  object-position: center 12%;
+}
+
+.home-services__card h3 {
+  margin: 0;
+  font: 500 clamp(1.45rem, 2vw, 2.05rem) / 1.15 var(--serif);
+  letter-spacing: -.035em;
+  transition: color 200ms ease;
+}
+
+.home-services__card p {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+.home-services__link {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  align-self: end;
+  gap: 9px;
+  padding-block: 7px;
+  font-weight: 600;
+  font-size: .86rem;
+  text-decoration: underline;
+  text-decoration-color: var(--miri-turquoise);
+  text-underline-offset: .3em;
+}
+
+.home-services__link span {
+  transition: transform 220ms ease;
+}
+
+.home-services__progress {
+  position: relative;
+  height: 2px;
+  width: clamp(64px, 12vw, 145px);
+  margin: 22px 0 0 auto;
+  background: var(--line);
+}
+
+.home-services__progress span {
+  position: absolute;
+  height: 100%;
+  background: var(--miri-blue);
+}
+
+@media (hover: hover) {
+  .home-services__card:hover img {
+    transform: scale(1.04);
+  }
+
+  .home-services__card:hover h3 {
+    color: #296371;
+  }
+
+  .home-services__link:hover span {
+    transform: translate(2px, -2px);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .home-services__card--visible {
+    animation: home-services-enter 550ms cubic-bezier(.2, .7, .2, 1) both;
+  }
+}
+
+@keyframes home-services-enter {
+  from {
+    opacity: .55;
+    transform: translateY(9px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 1199px) {
+  .home-services__track {
+    grid-auto-columns: calc((100% - 2 * var(--carousel-gap)) / 3.16);
+  }
+}
+
+@media (max-width: 900px) {
+  .home-services__track {
+    grid-auto-columns: calc((100% - var(--carousel-gap)) / 2.17);
+  }
+}
+
+@media (max-width: 560px) {
+  .home-services__track {
+    grid-auto-columns: 88%;
+  }
+
+  .home-services__header {
+    align-items: flex-start;
+  }
+
+  .home-services__navigation {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-services__track {
+    scroll-behavior: auto;
+  }
+
+  .home-services__buttons button,
+  .home-services__photo img,
+  .home-services__card h3,
+  .home-services__link span {
+    transition: none;
+  }
+
+  .home-services__card:hover img,
+  .home-services__link:hover span {
+    transform: none;
+  }
+}

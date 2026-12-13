@@ -4,6 +4,7 @@ import "./App.css";
 
 import Header from "./components/Header";
 import Hero from "./components/Hero";
+import HomeServicesCarousel from "./components/HomeServicesCarousel";
 import ArtworkGrid from "./components/ArtworkGrid";
 import ServicesPage from "./components/ServicesPage";
 import Footer from "./components/Footer";
@@ -191,23 +192,13 @@ function SeoMeta() {
 }
 
 function HomePage() {
+  const { catalog } = usePortfolio();
+
   return (
     <>
       <Hero />
 
-      <section className="catalog-section section-featured">
-        <div className="section-heading">
-          <div>
-            <p className="eyebrow">Servicios</p>
-          </div>
-
-          <Link className="text-link" to="/contacto">
-            Consultar fecha
-          </Link>
-        </div>
-
-        <ServiceCards />
-      </section>
+      <HomeServicesCarousel services={services} artworks={catalog} />
 
       <section className="location-band">
         <p className="eyebrow">Bizkaia y desplazamientos</p>
