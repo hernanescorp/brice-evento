@@ -113,4 +113,20 @@ test("publishes and replaces through a private Azurite container", { skip: !proc
   const after = await call(portfolio);
   assert.equal(after.body.items.find(({ id }) => id === "15").image, staticReplacement.body.item.image);
   assert.deepEqual((await call(portfolio, { query: { image: "15", v: legacy.etag } })).body, old);
+
+  const action = { action: "hide", id: item.id };
+  assert.equal((await call(portfolio, { method: "POST", body: action })).status, 401);
+  for (const id of [item.id, "15", "16"]) {
+    const body = { action: "hide", id };
+    for (let attempt = 0; attempt < 2; attempt++) {
+      const removed = await call(portfolio, { method: "POST", headers, body });
+      assert.equal(removed.status, 200);
+      assert.deepEqual(removed.body.item, { id, hidden: true });
+    }
+    const catalog = await call(portfolio);
+    assert.deepEqual(catalog.body.items.find((entry) => entry.id === id), { id, hidden: true });
+  }
+  assert.equal((await call(portfolio, { headers: { "if-none-match": after.headers.ETag } })).status, 200);
+  assert.equal((await call(portfolio, { method: "POST", headers, body: { id: item.id, image: newImage } })).status, 409);
+  assert.deepEqual((await call(portfolio, { query })).body, first.body);
 });

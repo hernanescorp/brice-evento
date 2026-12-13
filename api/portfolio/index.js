@@ -89,7 +89,9 @@ async function readCatalog(container, req) {
   for await (const blob of container.listBlobsByHierarchy("/", { includeMetadata: true })) {
     if (blob.kind !== "blob") continue;
     if (blob.name.startsWith(currentPrefix)) {
-      const current = artwork(blob);
+      const current = blob.metadata?.hidden === "true"
+        ? { id: blob.name.slice(currentPrefix.length), hidden: true }
+        : artwork(blob);
       items.set(current.id, current);
     } else if (validId(blob.name) && !items.has(blob.name)) {
       items.set(blob.name, artwork(blob));
@@ -104,6 +106,8 @@ async function readCatalog(container, req) {
 }
 
 async function write(container, req) {
+  if (req.body?.action === "hide") return hideArtwork(container, req.body.id);
+
   const { id, title, service, image } = req.body ?? {};
   const cleanTitle = typeof title === "string" ? title.trim() : "";
   if (id === undefined ? !cleanTitle || cleanTitle.length > 120 || !services.has(service) : !validId(id)) {
@@ -138,6 +142,7 @@ async function write(container, req) {
     try {
       const properties = await current.getProperties();
       metadata = properties.metadata;
+      if (metadata?.hidden === "true") return json(409, { error: "Esta obra ya se ha retirado del portfolio." });
       conditions = { ifMatch: properties.etag };
     } catch (error) {
       if (error.statusCode !== 404) throw error;
@@ -160,6 +165,24 @@ async function write(container, req) {
   return json(200, { item: artwork({ name: current.name, metadata }) });
 }
 
+async function hideArtwork(container, id) {
+  if (!validId(id)) return json(400, { error: "Selecciona una obra válida." });
+
+  await container.createIfNotExists();
+  const current = container.getBlockBlobClient(`${currentPrefix}${id}`);
+  try {
+    const { metadata, etag } = await current.getProperties();
+    if (metadata?.hidden !== "true") {
+      await current.setMetadata({ ...metadata, hidden: "true" }, { conditions: { ifMatch: etag } });
+    }
+  } catch (error) {
+    if (error.statusCode !== 404) throw error;
+    if (uuid.test(id)) await container.getBlobClient(id).getProperties();
+    await current.upload("", 0, { metadata: { hidden: "true" }, conditions: { ifNoneMatch: "*" } });
+  }
+  return json(200, { item: { id, hidden: true } });
+}
+
 module.exports = async function (context, req) {
   const writing = req.method === "POST";
   if (writing && !hasSession(req)) {
@@ -174,7 +197,7 @@ module.exports = async function (context, req) {
   } catch (error) {
     if (error.statusCode === 412) {
       context.res = writing
-        ? json(409, { error: "Se publicó otra versión mientras guardabas. Recarga el portfolio y vuelve a intentarlo." })
+        ? json(409, { error: "La obra cambió durante la operación. Recarga el portfolio y vuelve a intentarlo." })
         : json(404, { error: "Versión de imagen no encontrada." });
       return;
     }

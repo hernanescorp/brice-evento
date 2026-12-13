@@ -272,7 +272,7 @@ function usePortfolio() {
   }, []);
 
   const byId = new Map(updates.map((item) => [item.id, item]));
-  const catalog = artworks.map((item) => {
+  const catalog = artworks.filter((item) => !byId.get(String(item.id))?.hidden).map((item) => {
     const optimized = portfolioImages[item.id];
     const update = byId.get(String(item.id));
     return {
@@ -283,7 +283,7 @@ function usePortfolio() {
     };
   });
   for (const item of updates) {
-    if (!item.service) continue;
+    if (item.hidden || !item.service) continue;
     catalog.push({
       ...item,
       slug: `obra-${item.id}`,
@@ -522,7 +522,7 @@ function ContactPage() {
   );
 }
 
-function ReplaceArtworkImage({ artwork, disabled, publish, message }) {
+function ReplaceArtworkImage({ artwork, disabled, publish, remove, message }) {
   const [preview, setPreview] = useState("");
 
   useEffect(() => {
@@ -546,6 +546,9 @@ function ReplaceArtworkImage({ artwork, disabled, publish, message }) {
       />
       {preview && <img src={preview} alt="Vista previa de la sustitución" />}
       <button className="button button-secondary" disabled={disabled}>Sustituir imagen</button>
+      <button className="button button-secondary" type="button" disabled={disabled} onClick={() => remove(artwork)}>
+        Retirar del portfolio
+      </button>
       {message && <small role="status">{message}</small>}
     </form>
   );
@@ -624,6 +627,33 @@ function AdminPage() {
     }
   }
 
+  async function remove(artwork) {
+    if (!window.confirm(`¿Retirar «${artwork.title}» del portfolio público?`)) return;
+    const id = String(artwork.id);
+    setActiveArtwork(id);
+    setSaving(true);
+    setMessage("Retirando obra…");
+    try {
+      const response = await fetch("/api/portfolio", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "X-Portfolio-Session": sessionToken },
+        body: JSON.stringify({ action: "hide", id }),
+      });
+      const result = await response.json().catch(() => null);
+      if (response.status === 401) setSessionToken("");
+      if (!response.ok || !result?.item?.hidden) {
+        throw new Error(result?.error || `No se pudo retirar la obra (HTTP ${response.status}).`);
+      }
+      applyUpdate(result.item);
+      setActiveArtwork(undefined);
+      setMessage(`«${artwork.title}» se ha retirado del portfolio.`);
+    } catch (error) {
+      setMessage(error.message || "No se pudo retirar la obra.");
+    } finally {
+      setSaving(false);
+    }
+  }
+
   if (!sessionToken) {
     return (
       <section className="page-section admin-page">
@@ -673,6 +703,7 @@ function AdminPage() {
                   artwork={artwork}
                   disabled={saving || loading || loadError}
                   publish={publish}
+                  remove={remove}
                   message={activeArtwork === String(artwork.id) ? message : ""}
                 />
               )}
