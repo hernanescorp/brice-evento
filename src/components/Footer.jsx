@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 
 const contactEmail = "miriart.studio@gmail.com";
 
-function Footer() {
+function Footer({ onCookieSettings }) {
   function handleNewsletterSubmit(event) {
     event.preventDefault();
 
@@ -79,6 +79,7 @@ function Footer() {
           <Link to="/aviso-legal">Aviso legal</Link>
           <Link to="/privacidad">Privacidad</Link>
           <Link to="/cookies">Cookies</Link>
+          <button type="button" className="footer-cookie-settings" onClick={onCookieSettings}>Configurar cookies</button>
         </div>
       </div>
     </footer>

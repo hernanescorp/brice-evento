@@ -64,3 +64,22 @@ Para volver a una versión optimizada anterior, identifica su blob `ready` y res
 Las versiones anteriores y las subidas incompletas se conservan. Antes de activar reglas de ciclo de vida, define el período de recuperación e identifica los punteros activos y los blobs planos de respaldo. Una regla basada solo en la antigüedad puede eliminar una versión que aún está publicada.
 
 La acción **Retirar del portfolio** marca la obra como oculta en `current-{id}` y conserva sus archivos. Las URLs de imagen previamente compartidas pueden seguir abiertas. Para recuperar una obra, guarda primero una copia de los metadatos y quita `hidden` del puntero si este conserva una versión. Si el puntero solo tiene la marca `hidden`, retira el puntero para que vuelva a aparecer la obra original o el blob plano.
+
+## Google Analytics 4
+
+La etiqueta `G-1FZWVCH353` se carga únicamente en los dominios públicos
+`miriartstudio.com` y `www.miriartstudio.com` tras autorizar las cookies de
+medición. El código desactiva la medición del panel de administración.
+
+En los detalles del flujo web de GA4, desactiva **Medición mejorada** antes del
+despliegue. React envía las vistas de página de forma manual, por lo que la
+medición automática del historial generaría duplicados. Esta configuración
+también evita eventos automáticos de interacción con el formulario y los enlaces.
+El único evento personalizado es `generate_lead`, emitido al confirmar la API
+que se ha recibido una consulta.
+
+Tras desplegar, prueba desde el dominio público en una ventana privada.
+Comprueba que al rechazar las cookies no hay solicitudes a Google Tag Manager,
+que al aceptarlas aparece la visita en el informe En tiempo real de GA4 y que
+«Configurar cookies» permite retirar la autorización. En Analytics puedes
+marcar `generate_lead` como evento clave.

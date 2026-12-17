@@ -1046,7 +1046,22 @@
 
 .footer-bottom div {
   display: flex;
+  flex-wrap: wrap;
   gap: 22px;
+}
+
+.footer-cookie-settings {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  text-align: left;
+}
+
+.footer-cookie-settings:hover {
+  color: var(--text);
 }
 
 @media (max-width: 1000px) {

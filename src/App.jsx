@@ -8,9 +8,11 @@ import HomeServicesCarousel from "./components/HomeServicesCarousel";
 import ArtworkGrid from "./components/ArtworkGrid";
 import ServicesPage from "./components/ServicesPage";
 import Footer from "./components/Footer";
+import CookieConsent from "./components/CookieConsent";
 import { artworks } from "./data/artworks";
 import portfolioImages from "./data/portfolio-images.json";
 import { encodePortfolioImage } from "./data/portfolio-upload";
+import { trackContactSuccess } from "./data/analytics";
 
 const services = [
   {
@@ -429,6 +431,7 @@ function ContactPage() {
       form.reset();
       setFormStatus("success");
       setFormMessage("Consulta enviada correctamente. Te contactaremos pronto.");
+      if (result?.ok === true) trackContactSuccess();
     } catch {
       setFormStatus("error");
       setFormMessage("No se pudo enviar la consulta. Intentalo de nuevo o escribe por email.");
@@ -801,7 +804,7 @@ function PrivacyPage() {
           En Miriart Studio tratamos los datos personales para atender las
           consultas, solicitudes de presupuesto y comunicaciones relacionadas
           con los servicios artísticos de la web, así como para su funcionamiento
-          y seguridad.
+          y seguridad y, con el consentimiento del visitante, para medir su uso.
         </p>
 
         <h2>Responsable del tratamiento</h2>
@@ -824,7 +827,11 @@ function PrivacyPage() {
           de privacidad. También se pueden tratar los datos que el usuario
           facilite voluntariamente por email. Las solicitudes al alojamiento
           y a las tipografías externas pueden incluir datos técnicos de
-          conexión, como la dirección IP.
+          conexión, como la dirección IP. Si autorizas Google Analytics, se
+          recogen identificadores de medición, datos aproximados de ubicación,
+          información del dispositivo y navegador, páginas consultadas,
+          procedencia e interacciones. El evento de consulta enviada registra
+          que se completó el envío sin incluir los campos del formulario.
         </p>
 
         <h2>Finalidad</h2>
@@ -832,7 +839,8 @@ function PrivacyPage() {
           Los datos se usan para responder consultas, gestionar solicitudes de
           información, preparar propuestas o presupuestos y mantener la
           comunicación necesaria sobre encargos, bodas o eventos. Los datos
-          técnicos sirven para mostrar y proteger el sitio web.
+          técnicos sirven para mostrar y proteger el sitio web. Las estadísticas
+          permiten conocer el uso de la web y mejorar la experiencia de navegación.
         </p>
 
         <h2>Base legal</h2>
@@ -844,7 +852,9 @@ function PrivacyPage() {
           (artículo 6.1.f). Cuando proceda, se tratarán datos para cumplir
           obligaciones legales (artículo 6.1.c). El funcionamiento y la
           seguridad del sitio se basan en el interés legítimo de la titular en
-          mantener una web accesible y segura (artículo 6.1.f).
+          mantener una web accesible y segura (artículo 6.1.f). La medición
+          mediante Google Analytics se basa en el consentimiento (artículo 6.1.a),
+          que puede retirarse en cualquier momento.
           Los campos obligatorios del formulario son necesarios para gestionar
           la solicitud. Si no se facilitan, puede resultar imposible atenderla.
         </p>
@@ -854,15 +864,20 @@ function PrivacyPage() {
           Los datos se conservarán durante el tiempo necesario para atender la
           consulta y, si se contrata un servicio, durante los plazos legales
           aplicables a obligaciones administrativas, fiscales o contractuales.
+          Los datos de medición se conservan conforme a la configuración de
+          retención de Google Analytics. La preferencia de cookies se conserva
+          durante un máximo de doce meses en el navegador.
         </p>
 
         <h2>Destinatarios</h2>
         <p>
           Para prestar el servicio se utilizan Microsoft Azure (alojamiento,
-          almacenamiento y envío de correos), Google (correo del estudio y
-          tipografías de la web) y servicios de administración técnica que
+          almacenamiento y envío de correos), Google (correo del estudio,
+          tipografías y, con consentimiento, Google Analytics) y servicios de administración técnica que
           reciben las consultas para su gestión. Los datos se comunicarán
-          a autoridades cuando exista una obligación legal.
+          a autoridades cuando exista una obligación legal. Puedes consultar la
+          {" "}<a href="https://policies.google.com/privacy?hl=es">política de privacidad de Google</a>
+          {" "}y cómo Google{" "}<a href="https://policies.google.com/technologies/partner-sites?hl=es">utiliza los datos de sitios que usan sus servicios</a>.
         </p>
 
         <h2>Transferencias internacionales</h2>
@@ -884,6 +899,8 @@ function PrivacyPage() {
           <a href="mailto:miriart.studio@gmail.com">miriart.studio@gmail.com</a>.
           También puede presentar una reclamación ante la{" "}
           <a href="https://www.aepd.es/">Agencia Española de Protección de Datos</a>.
+          Puedes retirar tu consentimiento a la medición desde «Configurar cookies»
+          en el pie de página, sin afectar a los tratamientos previos.
         </p>
 
         <h2>Seguridad</h2>
@@ -897,7 +914,7 @@ function PrivacyPage() {
         <p>
           Esta política puede actualizarse para adaptarse a cambios legales,
           técnicos o de funcionamiento de la web. Última actualización:
-          17 de diciembre de 2026.
+          18 de diciembre de 2026.
         </p>
       </div>
     </section>
@@ -914,7 +931,8 @@ function CookiesPage() {
         <p>
           Miriam Blázquez Montero, titular de Miriart Studio, informa sobre el
           uso de cookies y tecnologías similares en miriartstudio.com.
-          Actualmente la web no incorpora cookies de analítica ni publicidad.
+          Utilizamos Google Analytics 4 para medir el uso de la web cuando
+          el visitante lo autoriza.
         </p>
 
         <h2>Qué son las cookies</h2>
@@ -927,8 +945,9 @@ function CookiesPage() {
 
         <h2>Almacenamiento y servicios técnicos</h2>
         <p>
-          La aplicación no configura cookies propias ni utiliza almacenamiento
-          persistente del navegador para identificar visitantes.
+          La aplicación guarda la preferencia de cookies en el almacenamiento
+          local del navegador durante un máximo de doce meses, con el identificador
+          miriart-cookie-consent-v1. Su finalidad es recordar la elección.
           El panel privado mantiene su sesión de acceso en la memoria de la
           página, con una validez máxima de una hora. La infraestructura de
           alojamiento puede utilizar mecanismos técnicos de seguridad y
@@ -939,18 +958,27 @@ function CookiesPage() {
         <p>
           De acuerdo con el artículo 22.2 de la LSSI-CE, los mecanismos
           estrictamente necesarios para prestar el servicio solicitado
-          están exceptuados del requisito de consentimiento. En la configuración
-          actual no se requiere un panel de consentimiento para cookies
-          de analítica o publicidad.
+          están exceptuados del requisito de consentimiento. La medición se
+          activa únicamente tras una elección afirmativa. Puedes rechazarla,
+          aceptarla o elegir tus preferencias desde el aviso inicial y
+          cambiarlas después desde «Configurar cookies» en el pie de página.
         </p>
 
-        <h2>Cookies de analítica o publicidad</h2>
+        <h2>Cookies de analítica</h2>
         <p>
-          Actualmente no se utilizan Google Analytics, Meta Pixel, TikTok Pixel
-          ni herramientas equivalentes. Si se incorporan cookies que requieran
-          consentimiento, esta política se actualizará y se facilitarán opciones
-          para aceptarlas, rechazarlas o cambiar la elección.
+          Google Analytics utiliza cookies de medición instaladas en el dominio
+          de esta web, gestionadas mediante el servicio de Google. Se ha
+          configurado una duración máxima de doce meses para estas cookies.
         </p>
+        <ul>
+          <li><strong>_ga</strong> — distingue visitantes mediante un identificador.</li>
+          <li><strong>_ga_1FZWVCH353</strong> — conserva información sobre la sesión de medición.</li>
+        </ul>
+        <p>La medición permite obtener estadísticas de visitas y actividad.
+          Las funciones publicitarias y de personalización de anuncios están
+          desactivadas en la etiqueta de esta web. No se utilizan Meta Pixel
+          ni TikTok Pixel. Consulta la documentación de
+          {" "}<a href="https://support.google.com/analytics/answer/11397207?hl=es">cookies de Google Analytics</a>.</p>
 
         <h2>Servicios de terceros</h2>
         <p>La web usa Google Fonts para cargar las tipografías mediante
@@ -962,7 +990,9 @@ function CookiesPage() {
         <h2>Gestión desde el navegador</h2>
         <p>
           Puedes bloquear, eliminar o limitar las cookies desde la
-          configuración de privacidad de tu navegador. La desactivación de
+          configuración de privacidad de tu navegador. También puedes revocar
+          la autorización desde «Configurar cookies», lo que desactiva la medición
+          y elimina las cookies de Analytics accesibles desde esta web. La desactivación de
           mecanismos técnicos necesarios puede afectar a algunas funcionalidades.
         </p>
 
@@ -970,7 +1000,7 @@ function CookiesPage() {
         <p>
           Esta política puede actualizarse si cambian las herramientas técnicas
           o se incorporan servicios de medición, publicidad o contenidos de terceros.
-          Última actualización: 17 de diciembre de 2026.
+          Última actualización: 18 de diciembre de 2026.
         </p>
 
         <h2>Contacto</h2>
@@ -984,6 +1014,8 @@ function CookiesPage() {
 }
 
 function App() {
+  const [cookieSettingsOpen, setCookieSettingsOpen] = useState(false);
+
   return (
     <BrowserRouter>
       <ScrollToHash />
@@ -1005,7 +1037,8 @@ function App() {
         </Routes>
       </main>
 
-      <Footer />
+      <Footer onCookieSettings={() => setCookieSettingsOpen(true)} />
+      <CookieConsent settingsOpen={cookieSettingsOpen} setSettingsOpen={setCookieSettingsOpen} />
     </BrowserRouter>
   );
 }
