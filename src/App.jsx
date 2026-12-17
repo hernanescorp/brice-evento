@@ -406,7 +406,7 @@ function ContactPage() {
       ciudadEvento: String(formData.get("ciudadEvento") || "").trim(),
       servicio: String(formData.get("servicio") || "").trim(),
       mensaje: String(formData.get("mensaje") || "").trim(),
-      privacyAccepted: true,
+      privacyAccepted: formData.get("privacyAccepted") === "on",
       privacyAcceptedAt: new Date().toISOString(),
     };
 
@@ -502,6 +502,23 @@ function ContactPage() {
           Mensaje
           <textarea name="mensaje" rows="6" placeholder="Cuentanos que te gustaria pintar..." />
         </label>
+
+        <div className="contact-privacy">
+          <p>
+            <strong>Información básica sobre protección de datos.</strong> Miriam
+            Blázquez Montero (Miriart Studio) tratará tus datos para responder a tu
+            consulta y preparar una propuesta, sobre la base de las medidas
+            precontractuales solicitadas o del interés legítimo en atender tu
+            comunicación. Podrás ejercer tus derechos escribiendo a
+            {" "}<a href="mailto:miriart.studio@gmail.com">miriart.studio@gmail.com</a>.
+            Consulta los destinatarios y el resto de la información en la
+            {" "}<Link to="/privacidad" target="_blank" rel="noopener">política de privacidad</Link>.
+          </p>
+          <label className="contact-privacy-check">
+            <input name="privacyAccepted" type="checkbox" required />
+            <span>He leído la información sobre protección de datos.</span>
+          </label>
+        </div>
 
         <button className="button button-primary" type="submit" disabled={formStatus === "sending"}>
           {formStatus === "sending" ? "Enviando..." : "Enviar consulta"}
@@ -709,12 +726,66 @@ function AdminPage() {
 function LegalPage({ title }) {
   return (
     <section className="page-section legal-page">
-      <p className="eyebrow">Informacion legal</p>
+      <p className="eyebrow">Información legal</p>
       <h1>{title}</h1>
-      <p>
-        Contenido legal pendiente de completar con los datos fiscales,
-        comerciales y de tratamiento de datos de la titular de la web.
-      </p>
+      <div className="legal-content">
+        <p>En cumplimiento del artículo 10 de la Ley 34/2002, de servicios de
+          la sociedad de la información y de comercio electrónico (LSSI-CE),
+          se facilita la siguiente información sobre la titular de esta web.</p>
+
+        <h2>Datos de la titular</h2>
+        <p>
+          <strong>Titular:</strong> Miriam Blázquez Montero<br />
+          <strong>Nombre comercial:</strong> Miriart Studio<br />
+          <strong>NIF:</strong> 22758299Y<br />
+          <strong>Domicilio:</strong> Pozokoetxe, 48970 Basauri (Bizkaia), España<br />
+          <strong>Correo electrónico:</strong> <a href="mailto:miriart.studio@gmail.com">miriart.studio@gmail.com</a><br />
+          <strong>Sitio web:</strong> <a href="https://miriartstudio.com">miriartstudio.com</a><br />
+          <strong>Actividad:</strong> servicios de pintura e ilustración artística para bodas, eventos y encargos personalizados<br />
+          <strong>IAE:</strong> 286100<br />
+          <strong>CNAE:</strong> 9012
+        </p>
+
+        <h2>Objeto del sitio web</h2>
+        <p>La web presenta los servicios y obras de Miriart Studio y permite
+          solicitar información, presupuestos y disponibilidad. Las condiciones,
+          precios, impuestos y demás detalles de cada servicio se comunicarán
+          antes de formalizar el encargo correspondiente.</p>
+
+        <h2>Condiciones de uso</h2>
+        <p>El acceso a la web implica el compromiso de utilizar sus contenidos
+          de forma lícita y respetar los derechos de la titular y de terceros.
+          El usuario deberá abstenerse de realizar acciones que dañen la web,
+          interfieran con su funcionamiento o vulneren derechos de otras personas.</p>
+
+        <h2>Propiedad intelectual e industrial</h2>
+        <p>Las obras, ilustraciones, fotografías, textos y elementos gráficos
+          están protegidos por la legislación aplicable y pertenecen a sus
+          respectivos titulares. Su reproducción, distribución, transformación
+          o comunicación pública requiere autorización cuando corresponda,
+          salvo los usos permitidos por ley.</p>
+
+        <h2>Disponibilidad y enlaces externos</h2>
+        <p>Miriart Studio procura mantener actualizada la información y
+          disponible la web. Los enlaces a sitios externos se ofrecen con
+          fines informativos y dichos sitios se rigen por sus propias condiciones.
+          Lo anterior se entiende sin perjuicio de las responsabilidades
+          legalmente exigibles y los derechos de los consumidores.</p>
+
+        <h2>Protección de datos y cookies</h2>
+        <p>La información sobre el tratamiento de datos personales está en la
+          {" "}<Link to="/privacidad">política de privacidad</Link> y la relativa al
+          almacenamiento en el navegador en la{" "}<Link to="/cookies">política de cookies</Link>.</p>
+
+        <h2>Legislación aplicable</h2>
+        <p>Resultará aplicable la legislación española, sin perjuicio de las
+          normas imperativas de protección de los consumidores que correspondan.
+          Las controversias se resolverán ante los órganos competentes según
+          la legislación aplicable.</p>
+
+        <h2>Actualización</h2>
+        <p>17 de diciembre de 2026.</p>
+      </div>
     </section>
   );
 }
@@ -722,87 +793,111 @@ function LegalPage({ title }) {
 function PrivacyPage() {
   return (
     <section className="page-section legal-page">
-      <p className="eyebrow">Informacion legal</p>
-      <h1>Politica de privacidad</h1>
+      <p className="eyebrow">Información legal</p>
+      <h1>Política de privacidad</h1>
 
       <div className="legal-content">
         <p>
-          En Miriart Studio tratamos los datos personales con cuidado y solo
-          para atender las consultas, solicitudes de presupuesto y comunicaciones
-          relacionadas con los servicios artisticos ofrecidos en esta web.
+          En Miriart Studio tratamos los datos personales para atender las
+          consultas, solicitudes de presupuesto y comunicaciones relacionadas
+          con los servicios artísticos de la web, así como para su funcionamiento
+          y seguridad.
         </p>
 
         <h2>Responsable del tratamiento</h2>
         <p>
-          Responsable: Miriart Studio.
+          Responsable: Miriam Blázquez Montero (Miriart Studio).
+          <br />
+          NIF: 22758299Y.
           <br />
           Email de contacto:{" "}
           <a href="mailto:miriart.studio@gmail.com">miriart.studio@gmail.com</a>.
           <br />
-          Datos identificativos y direccion fiscal: pendientes de completar por
-          la titular de la actividad.
+          Domicilio: Pozokoetxe, 48970 Basauri (Bizkaia), España.
         </p>
 
         <h2>Datos que se recogen</h2>
         <p>
-          A traves del formulario de contacto se pueden recoger nombre, correo
-          electronico, tipo de evento, fecha, ciudad, servicio solicitado y el
-          contenido del mensaje. Tambien se pueden tratar los datos que el
-          usuario facilite voluntariamente por email.
+          A través del formulario de contacto se pueden recoger nombre, correo
+          electrónico, tipo de evento, fecha, ciudad, servicio solicitado,
+          contenido del mensaje y constancia de la lectura de la información
+          de privacidad. También se pueden tratar los datos que el usuario
+          facilite voluntariamente por email. Las solicitudes al alojamiento
+          y a las tipografías externas pueden incluir datos técnicos de
+          conexión, como la dirección IP.
         </p>
 
         <h2>Finalidad</h2>
         <p>
           Los datos se usan para responder consultas, gestionar solicitudes de
-          informacion, preparar propuestas o presupuestos y mantener la
-          comunicacion necesaria sobre encargos, bodas o eventos.
+          información, preparar propuestas o presupuestos y mantener la
+          comunicación necesaria sobre encargos, bodas o eventos. Los datos
+          técnicos sirven para mostrar y proteger el sitio web.
         </p>
 
         <h2>Base legal</h2>
         <p>
-          La base legal es el consentimiento del usuario al enviar el formulario
-          o escribir por email, y la aplicacion de medidas precontractuales
-          cuando la consulta tenga relacion con la contratacion de un servicio.
+          Para solicitudes relacionadas con la contratación, la base jurídica
+          son las medidas precontractuales solicitadas por el interesado o la
+          ejecución del contrato (artículo 6.1.b del RGPD). Para otras consultas,
+          el interés legítimo en responder a las comunicaciones recibidas
+          (artículo 6.1.f). Cuando proceda, se tratarán datos para cumplir
+          obligaciones legales (artículo 6.1.c). El funcionamiento y la
+          seguridad del sitio se basan en el interés legítimo de la titular en
+          mantener una web accesible y segura (artículo 6.1.f).
+          Los campos obligatorios del formulario son necesarios para gestionar
+          la solicitud. Si no se facilitan, puede resultar imposible atenderla.
         </p>
 
-        <h2>Conservacion</h2>
+        <h2>Conservación</h2>
         <p>
-          Los datos se conservaran durante el tiempo necesario para atender la
+          Los datos se conservarán durante el tiempo necesario para atender la
           consulta y, si se contrata un servicio, durante los plazos legales
           aplicables a obligaciones administrativas, fiscales o contractuales.
         </p>
 
         <h2>Destinatarios</h2>
         <p>
-          No se cederan datos a terceros salvo obligacion legal o cuando sea
-          necesario para prestar el servicio solicitado. La web puede apoyarse en
-          proveedores tecnicos de alojamiento, correo electronico o mantenimiento
-          que actuen como encargados del tratamiento.
+          Para prestar el servicio se utilizan Microsoft Azure (alojamiento,
+          almacenamiento y envío de correos), Google (correo del estudio y
+          tipografías de la web) y servicios de administración técnica que
+          reciben las consultas para su gestión. Los datos se comunicarán
+          a autoridades cuando exista una obligación legal.
         </p>
+
+        <h2>Transferencias internacionales</h2>
+        <p>El uso de proveedores tecnológicos puede implicar el tratamiento de
+          datos fuera del Espacio Económico Europeo. Cuando proceda, las
+          transferencias deberán estar amparadas por una decisión de adecuación
+          o garantías previstas en el RGPD. Puedes solicitar información sobre
+          las garantías aplicables o una copia de ellas en el correo de contacto.</p>
+
+        <h2>Decisiones automatizadas</h2>
+        <p>La web no utiliza los datos de las consultas para elaborar perfiles ni
+          adoptar decisiones automatizadas con efectos jurídicos sobre los usuarios.</p>
 
         <h2>Derechos</h2>
         <p>
-          El usuario puede solicitar el acceso, rectificacion, supresion,
-          oposicion, limitacion del tratamiento y portabilidad de sus datos
+          El usuario puede solicitar el acceso, rectificación, supresión,
+          oposición, limitación del tratamiento y portabilidad de sus datos
           escribiendo a{" "}
           <a href="mailto:miriart.studio@gmail.com">miriart.studio@gmail.com</a>.
-          Tambien puede presentar una reclamacion ante la Agencia Española de
-          Proteccion de Datos si considera que sus derechos no han sido
-          atendidos correctamente.
+          También puede presentar una reclamación ante la{" "}
+          <a href="https://www.aepd.es/">Agencia Española de Protección de Datos</a>.
         </p>
 
         <h2>Seguridad</h2>
         <p>
-          Se aplicaran medidas tecnicas y organizativas razonables para proteger
-          los datos personales frente a accesos no autorizados, perdida,
-          alteracion o divulgacion indebida.
+          Se aplicarán medidas técnicas y organizativas razonables para proteger
+          los datos personales frente a accesos no autorizados, pérdida,
+          alteración o divulgación indebida.
         </p>
 
         <h2>Actualizaciones</h2>
         <p>
-          Esta politica puede actualizarse para adaptarse a cambios legales,
-          tecnicos o de funcionamiento de la web. Ultima actualizacion: agosto
-          de 2026.
+          Esta política puede actualizarse para adaptarse a cambios legales,
+          técnicos o de funcionamiento de la web. Última actualización:
+          17 de diciembre de 2026.
         </p>
       </div>
     </section>
@@ -812,65 +907,75 @@ function PrivacyPage() {
 function CookiesPage() {
   return (
     <section className="page-section legal-page">
-      <p className="eyebrow">Informacion legal</p>
-      <h1>Politica de cookies</h1>
+      <p className="eyebrow">Información legal</p>
+      <h1>Política de cookies</h1>
 
       <div className="legal-content">
         <p>
-          Esta politica explica que son las cookies y como pueden utilizarse en
-          la web de Miriart Studio. Actualmente la web no utiliza cookies de
-          analitica, publicidad comportamental ni seguimiento comercial.
+          Miriam Blázquez Montero, titular de Miriart Studio, informa sobre el
+          uso de cookies y tecnologías similares en miriartstudio.com.
+          Actualmente la web no incorpora cookies de analítica ni publicidad.
         </p>
 
-        <h2>Que son las cookies</h2>
+        <h2>Qué son las cookies</h2>
         <p>
-          Las cookies son pequeños archivos que una pagina web puede guardar en
-          el navegador del usuario para recordar informacion tecnica, mantener
-          preferencias o medir el uso de la web.
+          Las cookies son pequeños archivos que una página web puede guardar en
+          el navegador para recordar información técnica, mantener preferencias
+          o medir el uso de la web. Existen también otros mecanismos de
+          almacenamiento que pueden servir para finalidades similares.
         </p>
 
-        <h2>Cookies utilizadas en esta web</h2>
+        <h2>Almacenamiento y servicios técnicos</h2>
         <p>
-          En este momento, Miriart Studio solo preve el uso de cookies tecnicas
-          o elementos similares necesarios para que la web funcione
-          correctamente, por ejemplo para cargar la pagina, mantener la seguridad
-          o recordar ajustes imprescindibles de navegacion.
+          La aplicación no configura cookies propias ni utiliza almacenamiento
+          persistente del navegador para identificar visitantes.
+          El panel privado mantiene su sesión de acceso en la memoria de la
+          página, con una validez máxima de una hora. La infraestructura de
+          alojamiento puede utilizar mecanismos técnicos de seguridad y
+          funcionamiento del servicio.
         </p>
 
-        <h2>Cookies que no requieren consentimiento</h2>
+        <h2>Consentimiento</h2>
         <p>
-          Las cookies tecnicas necesarias para prestar el servicio solicitado por
-          el usuario pueden utilizarse sin solicitar consentimiento previo,
-          aunque se informa de ellas en esta politica.
+          De acuerdo con el artículo 22.2 de la LSSI-CE, los mecanismos
+          estrictamente necesarios para prestar el servicio solicitado
+          están exceptuados del requisito de consentimiento. En la configuración
+          actual no se requiere un panel de consentimiento para cookies
+          de analítica o publicidad.
         </p>
 
-        <h2>Cookies de analitica o publicidad</h2>
+        <h2>Cookies de analítica o publicidad</h2>
         <p>
-          Actualmente no se instalan cookies de Google Analytics, Meta Pixel,
-          TikTok Pixel, publicidad personalizada ni herramientas equivalentes.
-          Si en el futuro se incorporan cookies no necesarias, se mostrara un
-          banner o panel de configuracion para que el usuario pueda aceptarlas,
-          rechazarlas o modificar su eleccion antes de que se instalen.
+          Actualmente no se utilizan Google Analytics, Meta Pixel, TikTok Pixel
+          ni herramientas equivalentes. Si se incorporan cookies que requieran
+          consentimiento, esta política se actualizará y se facilitarán opciones
+          para aceptarlas, rechazarlas o cambiar la elección.
         </p>
 
-        <h2>Gestion desde el navegador</h2>
+        <h2>Servicios de terceros</h2>
+        <p>La web usa Google Fonts para cargar las tipografías mediante
+          solicitudes a servidores de Google. Los enlaces a Instagram y TikTok
+          abren páginas externas que se rigen por sus propias políticas de cookies
+          y privacidad. Para más información sobre datos personales, consulta
+          nuestra{" "}<Link to="/privacidad">política de privacidad</Link>.</p>
+
+        <h2>Gestión desde el navegador</h2>
         <p>
-          El usuario puede bloquear, eliminar o limitar las cookies desde la
-          configuracion de su navegador. La desactivacion de cookies tecnicas
-          puede afectar al funcionamiento normal de algunas partes de la web.
+          Puedes bloquear, eliminar o limitar las cookies desde la
+          configuración de privacidad de tu navegador. La desactivación de
+          mecanismos técnicos necesarios puede afectar a algunas funcionalidades.
         </p>
 
-        <h2>Cambios en la politica</h2>
+        <h2>Cambios en la política</h2>
         <p>
-          Esta politica puede actualizarse si cambian las herramientas tecnicas
-          utilizadas en la web o si se incorporan servicios de medicion,
-          publicidad o contenidos de terceros. Ultima actualizacion: agosto de
-          2026.
+          Esta política puede actualizarse si cambian las herramientas técnicas
+          o se incorporan servicios de medición, publicidad o contenidos de terceros.
+          Última actualización: 17 de diciembre de 2026.
         </p>
 
         <h2>Contacto</h2>
         <p>
-          Para cualquier duda sobre esta politica puedes escribir a{" "}
+          Para cualquier duda sobre esta política puedes escribir a{" "}
           <a href="mailto:miriart.studio@gmail.com">miriart.studio@gmail.com</a>.
         </p>
       </div>

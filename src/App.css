@@ -846,6 +846,44 @@
   color: var(--muted);
 }
 
+.contact-privacy {
+  color: var(--muted);
+  font-size: .82rem;
+  line-height: 1.65;
+}
+
+.contact-privacy p {
+  margin: 0 0 12px;
+}
+
+.contact-privacy a {
+  text-decoration: underline;
+  overflow-wrap: anywhere;
+}
+
+.contact-form .contact-privacy-check {
+  display: flex;
+  align-items: flex-start;
+  font-size: .85rem;
+  font-weight: 400;
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+.contact-form .contact-privacy-check input {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 18px;
+  margin: 2px 0 0;
+  padding: 0;
+  accent-color: var(--miri-blue);
+}
+
+.contact-form .contact-privacy-check input:focus-visible {
+  outline: 2px solid var(--miri-blue);
+  outline-offset: 3px;
+}
+
 .contact-form .form-status {
   max-width: 420px;
   font-weight: 600;
